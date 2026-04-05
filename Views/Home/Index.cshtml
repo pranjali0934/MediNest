@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<div class="text-center">
+    <h1 class="display-4">Welcome to MediNest Appointment Booking System</h1>
+    <p class="lead">Manage your medical appointments easily and efficiently.</p>
+</div>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        @if (User.IsInRole("Doctor"))
+                        {
+                            <i class="fas fa-user-md"></i>
+                            <text>Doctor Dashboard</text>
+                        }
+                        else
+                        {
+                            <i class="fas fa-user"></i>
+                            <text>Patient Dashboard</text>
+                        }
+                    </h5>
+                    <p class="card-text">
+                        @if (User.IsInRole("Doctor"))
+                        {
+                            <text>Manage your patient appointments, accept or reject appointment requests.</text>
+                        }
+                        else
+                        {
+                            <text>Book new appointments with doctors and track your appointment status.</text>
+                        }
+                    </p>
+                    <a asp-controller="Appointments" asp-action="Index" class="btn btn-primary">View Appointments</a>
+                    @if (User.IsInRole("Patient"))
+                    {
+                        <a asp-controller="Appointments" asp-action="Create" class="btn btn-success">Book New Appointment</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle"></i> Quick Info</h5>
+                    <ul class="list-unstyled">
+                        @if (User.IsInRole("Doctor"))
+                        {
+                            <li><i class="fas fa-check text-success"></i> Review pending appointments</li>
+                            <li><i class="fas fa-check text-success"></i> Accept/Reject with notes</li>
+                            <li><i class="fas fa-check text-success"></i> Automatic email notifications</li>
+                        }
+                        else
+                        {
+                            <li><i class="fas fa-check text-success"></i> Book appointments with doctors</li>
+                            <li><i class="fas fa-check text-success"></i> Track appointment status</li>
+                            <li><i class="fas fa-check text-success"></i> Receive email confirmations</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row mt-4">
+        <div class="col-md-12 text-center">
+            <h3>Get Started</h3>
+            <p>Please register or login to start using the appointment booking system.</p>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg me-3">Register</a>
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+    </div>
+}
